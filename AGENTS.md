@@ -48,14 +48,15 @@ model:
 
 ## Key Design Notes
 
-- **Local parametric solver**: `solver::parametric_howard` is a compact port
-  of the C++ `MinParametricSolver`. It re-reads the current distance of the
-  node being updated on every edge, which the occupancy gate requires. It also
-  matches the C++ reference; the `digraphx-rs` relaxation caches the old
-  distance per node and trips its own debug assertion with constrained updates.
+- **Local parametric solver**: `solver::parametric_howard` is a compact,
+  self-contained port of the C++ `MinParametricSolver`. It re-reads the
+  current source distance on every edge, which a stateful occupancy gate
+  requires. (The same stale-distance bug was fixed in `digraphx-rs`; this
+  crate keeps the exact-rational solver local so `Ratio` stays independent of
+  the graph crate's `Zero` trait.)
 - **Self loops** are kept in `FlowGraph` (wire-length accounting) but excluded
   from the solver arc skeleton: a zero-cost self loop cannot improve the
-  objective and upsets the policy-graph negativity check.
+  objective, so there is no reason to feed it to the policy graph.
 - **Legalisation**: I/O pads are excluded from `legalize_modules`; they live on
   the ring and are handled by `choose_nearest_iopad` / `legalize_iopad`.
 - **Config semantics** follow Python: a `None` reserved column falls back to
