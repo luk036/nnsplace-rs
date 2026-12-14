@@ -1,0 +1,24 @@
+[package]
+name = "nnsplace-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "No-Nonsense Placement (NNS) for FPGA-style designs in Rust"
+repository = "https://github.com/luk036/nnsplace-rs"
+license = "MIT OR Apache-2.0"
+keywords = ["vlsi", "eda", "placement", "physical-design", "fpga"]
+categories = ["algorithms", "science"]
+
+[lib]
+name = "nnsplace"
+path = "src/lib.rs"
+
+# The sibling crates are developed in the same workspace. The `path` makes
+# local builds use the checkout; `version` is what a published crate would
+# resolve. (The published `fractions-rs`/`netlistx-rs`/`physdes-rs` releases
+# lag the `dev` branches this port targets.)
+[dependencies]
+fractions-rs = { version = "0.1.9", path = "../fractions-rs" }
+netlistx-rs = { version = "0.1.6", path = "../netlistx-rs" }
+physdes-rs = { version = "0.1.9", path = "../physdes-rs" }
+serde_json = "1.0"

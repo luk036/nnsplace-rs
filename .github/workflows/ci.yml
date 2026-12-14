@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout nnsplace-rs
+        uses: actions/checkout@v4
+        with:
+          path: nnsplace-rs
+      - name: Checkout fractions-rs
+        uses: actions/checkout@v4
+        with:
+          repository: luk036/fractions-rs
+          ref: dev
+          path: fractions-rs
+      - name: Checkout netlistx-rs
+        uses: actions/checkout@v4
+        with:
+          repository: luk036/netlistx-rs
+          ref: dev
+          path: netlistx-rs
+      - name: Checkout physdes-rs
+        uses: actions/checkout@v4
+        with:
+          repository: luk036/physdes-rs
+          ref: dev
+          path: physdes-rs
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Format
+        working-directory: nnsplace-rs
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        working-directory: nnsplace-rs
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Test
+        working-directory: nnsplace-rs
+        run: cargo test --all-features
