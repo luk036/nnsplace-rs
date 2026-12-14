@@ -228,6 +228,16 @@ fn placement_p1_capped_stays_legal() {
 }
 
 #[test]
+fn reads_drawf_and_fix_fixtures() {
+    for path in ["testcases/drawf.json", "testcases/fix.json"] {
+        let netlist = read_json_edges(path).unwrap();
+        assert!(netlist.number_of_modules() > 0, "{path}");
+        assert!(netlist.number_of_nets() > 0, "{path}");
+        assert!(netlist.num_pads > 0, "{path}");
+    }
+}
+
+#[test]
 fn placement_p1_32_stays_legal() {
     let netlist = read_json_edges("testcases/p1.json").unwrap();
     assert_eq!(netlist.number_of_modules(), 833);
