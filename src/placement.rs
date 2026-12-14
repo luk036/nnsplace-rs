@@ -264,9 +264,8 @@ impl<'a> NnsPlacer<'a> {
                 if u > v {
                     continue;
                 }
-                let gruv = (0..2)
-                    .map(|axis| self.cost((place[axis][v] - place[axis][u]).abs(), axis))
-                    .sum::<Coord>();
+                let gruv = self.cost((place[0][v] - place[0][u]).abs(), 0)
+                    + self.cost((place[1][v] - place[1][u]).abs(), 1);
                 worst = worst.max(gruv);
             }
         }
@@ -277,9 +276,8 @@ impl<'a> NnsPlacer<'a> {
     pub fn calc_worst_wirelength_v(&self, v: NodeIdx, place: &Placement) -> Coord {
         let mut worst = 0;
         for &w in &self.ugraph.adj[v] {
-            let gruv = (0..2)
-                .map(|axis| self.cost((place[axis][v] - place[axis][w]).abs(), axis))
-                .sum::<Coord>();
+            let gruv = self.cost((place[0][v] - place[0][w]).abs(), 0)
+                + self.cost((place[1][v] - place[1][w]).abs(), 1);
             worst = worst.max(gruv);
         }
         worst
@@ -302,9 +300,7 @@ impl<'a> NnsPlacer<'a> {
 
     /// Sum of both axis hull lengths (half-perimeter wire length).
     pub fn calc_total_hpwl(&self, place: &Placement) -> Coord {
-        (0..2)
-            .map(|axis| self.calc_total_hull_length(&place[axis], axis))
-            .sum()
+        self.calc_total_hull_length(&place[0], 0) + self.calc_total_hull_length(&place[1], 1)
     }
 
     /// Snake-fill an initial random legal placement over the grid.

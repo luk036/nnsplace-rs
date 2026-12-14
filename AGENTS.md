@@ -45,6 +45,9 @@ model:
   vertical cuts through the same `build_congestion_maps` loop.
 - Genuine x-only constraints (for example the reserved DSP/SRAM column on
   axis `0`) may branch on `axis` locally.
+- **Tiny bodies:** if the shared body would be only one or two lines,
+  duplicating the x and y terms is usually simpler and clearer. The rule
+  targets non-trivial algorithms, not a single arithmetic expression.
 
 ## Key Design Notes
 
